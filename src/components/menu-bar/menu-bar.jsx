@@ -108,6 +108,7 @@ import ninetiesLogo from './nineties_logo.svg';
 import catLogo from './cat_logo.svg';
 import prehistoricLogo from './prehistoric-logo.svg';
 import oldtimeyLogo from './oldtimey-logo.svg';
+import aftercodelogo from './logo.png';
 
 import sharedMessages from '../../lib/shared-messages';
 
@@ -189,7 +190,7 @@ const AboutButton = props => (
     <Button
         className={classNames(styles.menuBarItem, styles.hoverable)}
         iconClassName={styles.aboutIcon}
-        icon        className={styles.menuBarIcon}
+        iconclassName={styles.menuBarIcon}
         iconSrc={aboutIcon}
         onClick={props.onClick}
     />
@@ -631,7 +632,21 @@ class MenuBar extends React.Component {
                                     </MenuSection>
                                 </MenuBarMenu>
                             </MenuLabel>
-                        </div>}
+                        </div>}                        
+                            <a 
+                            href="https://aftercode-official.github.io/Aftercode-share/"
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            >
+                            <img 
+                                className={styles.menuBarIcon} 
+                                src={aftercodelogo} 
+                                draggable={false} 
+                                width={150} 
+                                height={50} 
+                                alt="Logo" 
+                            />
+                            </a>
                         {(this.props.canChangeTheme || this.props.canChangeLanguage) && (<SettingsMenu
                             canChangeLanguage={this.props.canChangeLanguage}
                             canChangeTheme={this.props.canChangeTheme}
