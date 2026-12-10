@@ -236,8 +236,7 @@ class MenuBar extends React.Component {
             'handleKeyPress',
             'handleRestoreOption',
             'getSaveToComputerHandler',
-            'restoreOptionMessage',
-            'handleClickUploadProject'
+            'restoreOptionMessage'
         ]);
     }
     componentDidMount () {
