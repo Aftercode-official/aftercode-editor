@@ -1,0 +1,9 @@
+allowBuilds:
+  scratch-audio@https://codeload.github.com/TurboWarp/scratch-audio/tar.gz/dc47bf3bc177289531ed8a4fb616fed895dc303a: true
+  scratch-blocks@https://codeload.github.com/Aftercode-official/Aftercode-blocks/tar.gz/9bf405d8c13a4de72033d52116521542aa41ed7e: true
+  scratch-paint@https://codeload.github.com/Aftercode-official/Aftercode-paint/tar.gz/5283eab684985a0da6dbd9fc38c5c1025a56e790: true
+  scratch-render@https://codeload.github.com/LLK/scratch-render/tar.gz/0.1.0: true
+  scratch-vm@https://codeload.github.com/Aftercode-official/aftercode-scratch-vm/tar.gz/develop: true
+  chromedriver@152.0.3: true
+  core-js@3.51.0: true
+verifyDepsBeforeRun: false
