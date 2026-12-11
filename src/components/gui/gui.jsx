@@ -11,6 +11,7 @@ import tabStyles from 'react-tabs/style/react-tabs.css';
 import VM from 'scratch-vm';
 
 import Blocks from '../../containers/blocks.jsx';
+import SettingsStore from '../../addons/settings-store-singleton';
 import CostumeTab from '../../containers/costume-tab.jsx';
 import TargetPane from '../../containers/target-pane.jsx';
 import SoundTab from '../../containers/sound-tab.jsx';
@@ -171,6 +172,25 @@ const GUIComponent = props => {
         vm,
         ...componentProps
     } = omit(props, 'dispatch');
+    const handleToggleEditorMode = React.useCallback(() => {
+        if (!aftercodeMode && SettingsStore.getAddonEnabled('editor-stage-left')) {
+            const store = {
+                ...SettingsStore.store,
+                'editor-stage-left': {
+                    ...SettingsStore.store['editor-stage-left'],
+                    enabled: false
+                }
+            };
+            SettingsStore.setStore(store);
+            SettingsStore.setAddonEnabled('editor-stage-left', false);
+        }
+        onToggleEditorMode();
+    }, [aftercodeMode, onToggleEditorMode]);
+    const handleAddonSettings = React.useCallback(addonId => {
+        if (onClickAddonSettings) {
+            onClickAddonSettings(typeof addonId === 'string' ? addonId : null, aftercodeMode);
+        }
+    }, [aftercodeMode, onClickAddonSettings]);
     if (children) {
         return <Box {...componentProps}>{children}</Box>;
     }
@@ -327,7 +347,7 @@ const GUIComponent = props => {
                     showSaveFilePicker={showSaveFilePicker}
                     onClickAbout={onClickAbout}
                     onClickAccountNav={onClickAccountNav}
-                    onClickAddonSettings={onClickAddonSettings}
+                    onClickAddonSettings={handleAddonSettings}
                     onClickDesktopSettings={onClickDesktopSettings}
                     onClickNewWindow={onClickNewWindow}
                     onClickPackager={onClickPackager}
@@ -413,7 +433,7 @@ const GUIComponent = props => {
                                     type="button"
                                     role="switch"
                                     aria-checked={aftercodeMode}
-                                    onClick={onToggleEditorMode}
+                                    onClick={handleToggleEditorMode}
                                     title={aftercodeMode ? 'Aftercode mode' : 'Scratch Vanilla mode'}
                                 >
                                     <span className={styles.editorModeSwitchTrack}>

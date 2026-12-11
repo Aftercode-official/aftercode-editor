@@ -4,10 +4,11 @@ import Modal from '../modal/modal.jsx';
 
 import styles from './addons-modal.css';
 
-const AddonsModal = ({addonId, onClose}) => {
+const AddonsModal = ({addonId, aftercodeMode, onClose}) => {
     const path = process.env.ROUTING_STYLE === 'wildcard' ? 'addons' : 'addons.html';
     const hash = typeof addonId === 'string' ? `#${encodeURIComponent(addonId)}` : '';
-    const src = `${process.env.ROOT}${path}${hash}`;
+    const mode = aftercodeMode ? '?aftercodeMode=1' : '';
+    const src = `${process.env.ROOT}${path}${mode}${hash}`;
 
     return (
         <Modal
@@ -29,6 +30,7 @@ const AddonsModal = ({addonId, onClose}) => {
 
 AddonsModal.propTypes = {
     addonId: PropTypes.string,
+    aftercodeMode: PropTypes.bool,
     onClose: PropTypes.func.isRequired
 };
 

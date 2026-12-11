@@ -203,10 +203,11 @@ class Interface extends React.Component {
             document.title = `${title} - ${APP_NAME}`;
         }
     }
-    handleClickAddonSettings (addonId) {
+    handleClickAddonSettings (addonId, aftercodeMode) {
         this.setState({
             addonsModalOpen: true,
-            addonSettingsId: typeof addonId === 'string' ? addonId : null
+            addonSettingsId: typeof addonId === 'string' ? addonId : null,
+            addonsAftercodeMode: aftercodeMode
         });
     }
     handleCloseAddonSettings () {
@@ -272,6 +273,7 @@ class Interface extends React.Component {
                     {this.state.addonsModalOpen && (
                         <AddonsModal
                             addonId={this.state.addonSettingsId}
+                            aftercodeMode={this.state.addonsAftercodeMode}
                             onClose={this.handleCloseAddonSettings}
                         />
                     )}

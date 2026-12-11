@@ -91,6 +91,10 @@ const filterAddonsBySupport = () => {
     };
 };
 const {supported: supportedAddons, unsupported: unsupportedAddons} = filterAddonsBySupport();
+const aftercodeMode = new URLSearchParams(location.search).get('aftercodeMode') === '1';
+const isStageLeftLocked = addonId => aftercodeMode && addonId === 'editor-stage-left';
+const stageLeftLockMessage =
+    'Stage Left is locked while Aftercode mode is enabled because it changes the editor layout.';
 
 const getInitialSearch = () => {
     const hash = location.hash.substring(1);
@@ -533,8 +537,15 @@ const Addon = ({
     <div className={classNames(styles.addon, {[styles.addonDirty]: settings.dirty})}>
         <div className={styles.addonHeader}>
             <label className={styles.addonTitle}>
-                <div className={styles.addonSwitch}>
+                <div
+                    className={classNames(styles.addonSwitch, {
+                        [styles.addonSwitchLocked]: isStageLeftLocked(id)
+                    })}
+                >
                     <Switch
+                        aria-describedby={isStageLeftLocked(id) ? `addon-lock-reason-${id}` : null}
+                        disabled={isStageLeftLocked(id)}
+                        title={isStageLeftLocked(id) ? stageLeftLockMessage : null}
                         value={settings.enabled}
                         onChange={value => {
                             if (
@@ -546,6 +557,15 @@ const Addon = ({
                             }
                         }}
                     />
+                    {isStageLeftLocked(id) && (
+                        <span
+                            className={styles.addonLockReason}
+                            id={`addon-lock-reason-${id}`}
+                            role="tooltip"
+                        >
+                            {stageLeftLockMessage}
+                        </span>
+                    )}
                 </div>
                 {manifest.tags.includes('theme') ? (
                     <img
@@ -898,6 +918,9 @@ class AddonSettingsComponent extends React.Component {
     componentDidMount () {
         SettingsStore.addEventListener('setting-changed', this.handleSettingStoreChanged);
         document.body.addEventListener('keydown', this.handleKeyDown);
+        if (aftercodeMode && SettingsStore.getAddonEnabled('editor-stage-left')) {
+            SettingsStore.setAddonEnabled('editor-stage-left', false);
+        }
     }
     componentDidUpdate (prevProps, prevState) {
         if (this.state.search !== prevState.search) {
