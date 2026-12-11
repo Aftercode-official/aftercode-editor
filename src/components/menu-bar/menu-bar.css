@@ -39,10 +39,10 @@
 }
 
 .main-menu {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
     width: max-content;
     max-width: calc(100% - 2rem);
     display: flex;
@@ -51,6 +51,72 @@
     flex-wrap: nowrap;
     align-items: center;
     gap: 0.5rem;
+}
+
+.aftercode-mode {
+    height: 2.25rem;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+    background-color: #ffdc27;
+    background-image: linear-gradient(180deg, #ffe877 0%, #ffdc27 100%);
+    color: #34302a;
+}
+
+:global([data-gui-theme="dark"]) .aftercode-mode,
+.aftercode-mode:global([data-gui-theme="dark"]) {
+    background-color: #2e2e2e;
+    background-image: linear-gradient(180deg, #454545 0%, #2e2e2e 100%);
+    color: #ffffff;
+}
+
+:global([data-gui-theme="dark"]) .aftercode-mode .menu-bar-icon,
+.aftercode-mode:global([data-gui-theme="dark"]) .menu-bar-icon {
+    filter: brightness(0) invert(1);
+}
+
+.aftercode-mode .main-menu {
+    width: auto;
+    max-width: calc(100% - 1rem);
+    flex: 1;
+    margin-left: 0.125rem;
+    gap: 0.25rem;
+}
+
+.aftercode-mode .scratch-logo {
+    height: 1.75rem;
+}
+
+.aftercode-mode .file-group,
+.aftercode-mode .project-controls {
+    gap: 0.25rem;
+}
+
+.aftercode-mode .file-group {
+    padding-left: 4.75rem;
+}
+
+.aftercode-mode .aftercode-logo-link {
+    display: none;
+}
+
+.aftercode-mode .aftercode-logo {
+    width: 3.25rem;
+    height: 1.5rem;
+    object-fit: contain;
+}
+
+.aftercode-mode .menu-bar-item {
+    height: 2.25rem;
+}
+
+.aftercode-mode .project-controls .menu-bar-item.growable {
+    flex: 0 1 11rem;
+    width: 11rem;
+    max-width: 11rem;
+}
+
+:global([dir="rtl"]) .aftercode-mode .file-group {
+    padding-left: 0;
+    padding-right: 4.75rem;
 }
 .inactive {
     opacity: 0;
@@ -126,20 +192,13 @@
     z-index: $z-index-menu-bar;
 }
 
-.uploadProjectButton {
-    background-color: white;
-    fontSize : 11px;
-    color: #5d41ac;
-    height: 34px;
+.aftercode-mode .menu-bar-menu {
+    z-index: 999999;
 }
 
-.uploadProjectIcon {
-    width: auto !important;
-    height: 24px !important;
-    object-fit: contain;
-    margin-right: 4px;
-    vertical-align: middle;
-    flex-shrink: 0;
+.aftercode-mode .menu-bar-menu :global([class*="menu_menu"]),
+.aftercode-mode .menu-bar-menu :global([class*="menu_submenu"]) {
+    z-index: 999999;
 }
 
 .feedback-link {

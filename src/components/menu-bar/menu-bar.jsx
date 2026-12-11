@@ -396,7 +396,10 @@ class MenuBar extends React.Component {
         }
         }
     }
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
     handleClickSeeInside () {
         this.props.onClickSeeInside();
     }
@@ -497,8 +500,10 @@ class MenuBar extends React.Component {
             <Box
                 className={classNames(
                     this.props.className,
-                    styles.menuBar
+                    styles.menuBar,
+                    {[styles.aftercodeMode]: this.props.aftercodeMode}
                 )}
+                data-gui-theme={this.props.isDarkTheme ? 'dark' : 'light'}
             >
                 <div className={styles.mainMenu}>
                     <div className={styles.fileGroup}>
@@ -555,21 +560,22 @@ class MenuBar extends React.Component {
                                     </MenuSection>
                                 </MenuBarMenu>
                             </MenuLabel>
-                        </div>}                        
-                            <a 
+                        </div>}
+                        <a
+                            className={styles.aftercodeLogoLink}
                             href="https://aftercode-official.github.io/Aftercode-share/"
-                            target="_blank" 
+                            target="_blank"
                             rel="noopener noreferrer"
-                            >
-                            <img 
-                                className={styles.menuBarIcon} 
-                                src={aftercodelogo} 
-                                draggable={false} 
-                                width={150} 
-                                height={50} 
-                                alt="Logo" 
+                        >
+                            <img
+                                className={classNames(styles.menuBarIcon, styles.aftercodeLogo)}
+                                src={aftercodelogo}
+                                draggable={false}
+                                width={150}
+                                height={50}
+                                alt="Logo"
                             />
-                            </a>
+                        </a>
                         {(this.props.canChangeTheme || this.props.canChangeLanguage) && (<SettingsMenu
                             canChangeLanguage={this.props.canChangeLanguage}
                             canChangeTheme={this.props.canChangeTheme}
@@ -1113,6 +1119,7 @@ MenuBar.propTypes = {
     intl: intlShape,
     isPlayerOnly: PropTypes.bool,
     aftercodeMode: PropTypes.bool,
+    isDarkTheme: PropTypes.bool,
     isRtl: PropTypes.bool,
     isShared: PropTypes.bool,
     isShowingProject: PropTypes.bool,
@@ -1204,6 +1211,7 @@ const mapStateToProps = (state, ownProps) => {
         errorsMenuOpen: errorsMenuOpen(state),
         isPlayerOnly: state.scratchGui.mode.isPlayerOnly,
         aftercodeMode: state.scratchGui.editorMode,
+        isDarkTheme: state.scratchGui.theme.theme.isDark(),
         isRtl: state.locales.isRtl,
         isUpdating: getIsUpdating(loadingState),
         isShowingProject: getIsShowingProject(loadingState),

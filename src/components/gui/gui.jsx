@@ -237,7 +237,11 @@ const GUIComponent = props => {
             </React.Fragment>
         ) : (
             <Box
-                className={styles.pageWrapper}
+                className={classNames(
+                    styles.pageWrapper,
+                    {[styles.aftercodeMode]: aftercodeMode}
+                )}
+                data-gui-theme={theme.isDark() ? 'dark' : 'light'}
                 dir={isRtl ? 'rtl' : 'ltr'}
                 style={{
                     minWidth: 1024 + Math.max(0, customStageSize.width - 480),

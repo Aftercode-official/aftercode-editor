@@ -154,10 +154,20 @@ class Blocks extends React.Component {
 
         this.state = {
             prompt: null,
-            toolboxPosition: 'start'
+            aftercodeMode: this.props.aftercodeMode,
+            toolboxPosition: this.props.aftercodeMode ? 'top' : 'start'
         };
         this.onTargetsUpdate = debounce(this.onTargetsUpdate, 100);
         this.toolboxUpdateQueue = [];
+    }
+    static getDerivedStateFromProps (nextProps, prevState) {
+        if (nextProps.aftercodeMode !== prevState.aftercodeMode) {
+            return {
+                aftercodeMode: nextProps.aftercodeMode,
+                toolboxPosition: nextProps.aftercodeMode ? 'top' : 'start'
+            };
+        }
+        return null;
     }
     componentDidMount () {
         this.ScratchBlocks = VMScratchBlocks(this.props.vm, this.props.useCatBlocks);
@@ -278,6 +288,10 @@ class Blocks extends React.Component {
     }
     componentDidUpdate (prevProps, prevState) {
         if (this.state.toolboxPosition !== prevState.toolboxPosition) {
+            if (this.props.aftercodeMode !== prevProps.aftercodeMode) {
+                const toolboxXML = this.getToolboxXML();
+                if (toolboxXML) this.props.updateToolboxState(toolboxXML);
+            }
             this.reinitializeWorkspace();
             return;
         }
@@ -669,9 +683,6 @@ class Blocks extends React.Component {
 
         this.withToolboxUpdates(() => {
             this.workspace.toolbox_.setSelectedCategoryById(categoryId);
-            if (this.state.toolboxPosition === 'top') {
-                requestAnimationFrame(() => this.stackTopFlyoutBlocks());
-            }
         });
     }
     setBlocks (blocks) {
@@ -824,6 +835,7 @@ class Blocks extends React.Component {
 
 Blocks.propTypes = {
     intl: intlShape,
+    aftercodeMode: PropTypes.bool,
     anyModalVisible: PropTypes.bool,
     canUseCloud: PropTypes.bool,
     customStageSize: PropTypes.shape({
