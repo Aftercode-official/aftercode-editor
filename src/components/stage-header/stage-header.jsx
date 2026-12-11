@@ -161,7 +161,10 @@ const StageHeaderComponent = function (props) {
             isPlayerOnly ? (
                 []
             ) : (
-                <div className={styles.stageSizeToggleGroup}>
+                <div
+                    className={styles.stageSizeToggleGroup}
+                    data-stage-size-toggle-group
+                >
                     <ToggleButtons
                         buttons={[
                             {

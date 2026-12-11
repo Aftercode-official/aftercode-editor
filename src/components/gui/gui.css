@@ -115,7 +115,7 @@
     z-index: $z-index-menu-bar;
 }
 
-.aftercode-mode :global([class*="stage-header_stage-size-toggle-group"]) {
+.aftercode-mode :global([data-stage-size-toggle-group]) {
     position: fixed;
     top: 0;
     left: 0.125rem;
@@ -132,7 +132,7 @@
     padding-left: 14rem;
 }
 
-[dir="rtl"] .aftercode-mode :global([class*="stage-header_stage-size-toggle-group"]) {
+[dir="rtl"] .aftercode-mode :global([data-stage-size-toggle-group]) {
     left: auto;
     right: 0.125rem;
 }
