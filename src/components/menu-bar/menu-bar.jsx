@@ -396,10 +396,6 @@ class MenuBar extends React.Component {
         }
         }
     }
-<<<<<<< Updated upstream
-
-=======
->>>>>>> Stashed changes
     handleClickSeeInside () {
         this.props.onClickSeeInside();
     }
