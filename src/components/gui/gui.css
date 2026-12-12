@@ -122,6 +122,15 @@
     z-index: 1000000;
 }
 
+.aftercode-mode :global([class*="stage-header-wrapper-overlay"]) {
+    top: 2.25rem;
+    z-index: 501;
+}
+
+.aftercode-mode :global([class*="stage-wrapper_full-screen"]) {
+    top: calc(2.25rem + $stage-menu-height);
+}
+
 [dir="rtl"] .aftercode-mode .editor-mode-switch {
     right: auto;
     left: 0.5rem;
